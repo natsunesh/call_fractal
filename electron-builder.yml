@@ -1,0 +1,35 @@
+appId: ru.fractal.zovite
+productName: Zovite Fraktalu
+executableName: ZoviteFraktalu
+copyright: Copyright © 2026 Zovite Fraktalu contributors
+directories:
+  output: release
+  buildResources: build
+electronDist: node_modules/electron/dist
+files:
+  - package.json
+  - electron/**
+  - server/**
+  - dist/**
+  - "!**/*.map"
+extraResources:
+  - from: resources
+    to: resources
+asar: true
+win:
+  target:
+    - nsis
+    - portable
+  icon: build/icon.ico
+  artifactName: ZoviteFraktalu-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Звоните фракталу
+  uninstallDisplayName: Звоните фракталу
+  artifactName: ZoviteFraktalu-${version}-setup.${ext}
+portable:
+  artifactName: ZoviteFraktalu-${version}-portable.${ext}
