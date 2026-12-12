@@ -16,7 +16,7 @@
     "url": "https://github.com/natsunesh/call_fractal/issues"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=20.11"
   },
   "scripts": {
     "postinstall": "node scripts/ensure-electron.mjs",
