@@ -109,7 +109,7 @@ export function startDiscoveryResponder({ id, name, port, isMain }) {
         name,
         port,
         isMain: Boolean(isMain),
-        app: "zovite-fraktalu",
+        app: "call_fractal",
       }),
       "utf8",
     );

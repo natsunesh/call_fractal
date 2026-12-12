@@ -18,7 +18,7 @@ import { ensureFirewallRule } from "./firewall.js";
 import { playSound } from "./sound.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const APP_ID = "ru.fractal.zovite";
+const APP_ID = "ru.fractal.call_fractal";
 const devUrl = process.env.VITE_DEV_SERVER_URL || "";
 const smokeTest = process.argv.includes("--smoke-test");
 
@@ -33,7 +33,7 @@ app.setPath(
   "userData",
   path.join(
     app.getPath("appData"),
-    app.isPackaged ? "ZoviteFraktalu" : "ZoviteFraktalu-dev",
+    app.isPackaged ? "call_fractal" : "call_fractal-dev",
   ),
 );
 
@@ -514,7 +514,7 @@ app.on("activate", () => {
 // ── smoke-тест для CI и проверки сборки ─────────────────────────────────────
 
 async function runSmokeTest() {
-  const temp = path.join(app.getPath("temp"), `zovite-smoke-${Date.now()}`);
+  const temp = path.join(app.getPath("temp"), `call_fractal-smoke-${Date.now()}`);
   let server = null;
   try {
     server = await startServers({

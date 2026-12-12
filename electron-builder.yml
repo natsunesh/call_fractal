@@ -1,7 +1,7 @@
-appId: ru.fractal.zovite
-productName: Zovite Fraktalu
-executableName: ZoviteFraktalu
-copyright: Copyright © 2026 Zovite Fraktalu contributors
+appId: ru.fractal.call_fractal
+productName: call_fractal
+executableName: call_fractal
+copyright: Copyright © 2026 call_fractal contributors
 directories:
   output: release
   buildResources: build
@@ -21,7 +21,7 @@ win:
     - nsis
     - portable
   icon: build/icon.ico
-  artifactName: ZoviteFraktalu-${version}-${arch}.${ext}
+  artifactName: call_fractal-${version}-${arch}.${ext}
 nsis:
   oneClick: false
   perMachine: false
@@ -30,6 +30,6 @@ nsis:
   createStartMenuShortcut: true
   shortcutName: Звоните фракталу
   uninstallDisplayName: Звоните фракталу
-  artifactName: ZoviteFraktalu-${version}-setup.${ext}
+  artifactName: call_fractal-${version}-setup.${ext}
 portable:
-  artifactName: ZoviteFraktalu-${version}-portable.${ext}
+  artifactName: call_fractal-${version}-portable.${ext}

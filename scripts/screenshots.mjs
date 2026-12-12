@@ -14,7 +14,7 @@ app.disableHardwareAcceleration();
 app.commandLine.appendSwitch("force-device-scale-factor", "1");
 
 const outDir = path.resolve(import.meta.dirname, "..", "docs", "screenshots");
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), "zovite-shots-"));
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), "call_fractal-shots-"));
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function capture(win, name) {

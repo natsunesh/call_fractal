@@ -1,9 +1,9 @@
 {
-  "name": "zovite-fraktalu",
+  "name": "call_fractal",
   "version": "0.1.0",
   "private": true,
   "description": "Локальная сеть: отправляйте сообщения на ПК через QR-код",
-  "author": "Zovite Fraktalu contributors",
+  "author": "call_fractal contributors",
   "license": "MIT",
   "type": "module",
   "main": "electron/main.js",

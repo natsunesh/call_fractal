@@ -7,7 +7,7 @@ import { startServers } from "../server/index.js";
  * Проверка API без графического интерфейса: запускается в CI и локально
  * командой `npm run smoke`. Не требует Electron и рабочего стола.
  */
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), "zovite-smoke-"));
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), "call_fractal-smoke-"));
 const dataDir = path.join(temp, "data");
 const distDir = path.resolve(import.meta.dirname, "..", "dist");
 let runtime;
@@ -37,7 +37,7 @@ try {
 
   const health = await json(`${base}/api/health`);
   assert(health.status === 200 && health.data.ok, "health не отвечает");
-  assert(health.data.app === "zovite-fraktalu", "health: неверное приложение");
+  assert(health.data.app === "call_fractal", "health: неверное приложение");
 
   const config = await json(`${base}/api/config`);
   assert(config.status === 200 && Array.isArray(config.data.hosts), "config сломан");

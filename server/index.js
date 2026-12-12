@@ -428,7 +428,7 @@ export async function startServers(options = {}) {
   publicApp.get("/api/health", (req, res) => {
     res.json({
       ok: true,
-      app: "zovite-fraktalu",
+      app: "call_fractal",
       id: settings.id,
       name: settings.name,
       isMain: settings.isMain,
@@ -439,7 +439,7 @@ export async function startServers(options = {}) {
   publicApp.get("/api/config", (req, res) => {
     res.setHeader("Cache-Control", "no-store");
     res.json({
-      app: "zovite-fraktalu",
+      app: "call_fractal",
       version,
       theme: settings.theme,
       accessRequired: Boolean(settings.accessCode),
@@ -516,7 +516,7 @@ export async function startServers(options = {}) {
   peerRouter.get("/info", (req, res) => {
     res.json({
       ok: true,
-      app: "zovite-fraktalu",
+      app: "call_fractal",
       id: settings.id,
       name: settings.name,
       isMain: settings.isMain,
@@ -690,7 +690,7 @@ export async function startServers(options = {}) {
       return res.status(400).json({ ok: false, error: "Этот ПК не нужно добавлять" });
     }
     const info = await pingHost(url);
-    if (!info || info.app !== "zovite-fraktalu") {
+    if (!info || info.app !== "call_fractal") {
       return res.status(400).json({
         ok: false,
         error: "Не удалось подключиться. Проверьте адрес, сеть и брандмауэр.",

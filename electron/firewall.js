@@ -3,8 +3,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const TCP_NAME = "Zovite Fraktalu TCP";
-const UDP_NAME = "Zovite Fraktalu UDP";
+const TCP_NAME = "call_fractal TCP";
+const UDP_NAME = "call_fractal UDP";
 
 function run(file, args, timeout = 60_000) {
   return new Promise((resolve) => {
@@ -56,7 +56,7 @@ netsh advfirewall firewall add rule name="${UDP_NAME}" dir=in action=allow proto
 `;
   const scriptPath = path.join(
     os.tmpdir(),
-    `zovite-fraktalu-firewall-${process.pid}.ps1`,
+    `call_fractal-firewall-${process.pid}.ps1`,
   );
   fs.writeFileSync(scriptPath, `\ufeff${script}`, "utf8");
 

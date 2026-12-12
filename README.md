@@ -46,8 +46,8 @@
 
 Готовые сборки для Windows лежат в разделе **Releases** этого репозитория:
 
-- `ZoviteFraktalu-<версия>-setup.exe` — установщик (ярлыки, автозапуск);
-- `ZoviteFraktalu-<версия>-portable.exe` — портативная версия без установки.
+- `call_fractal-<версия>-setup.exe` — установщик (ярлыки, автозапуск);
+- `call_fractal-<версия>-portable.exe` — портативная версия без установки.
 
 Сборки не подписаны сертификатом, поэтому SmartScreen может показать предупреждение.
 Нажмите «Подробнее» → «Выполнить в любом случае», если скачали файл из официального
@@ -91,7 +91,7 @@
 - Хосты находят друг друга по UDP-широковещательным пакетам на порту `8789`,
   обмениваются сообщениями по HTTP и синхронизируют отметки «Сделано».
 - Сообщения, настройки и журнал хранятся локально в
-  `%APPDATA%\ZoviteFraktalu` (dev-версия — `%APPDATA%\ZoviteFraktalu-dev`).
+  `%APPDATA%\call_fractal` (dev-версия — `%APPDATA%\call_fractal-dev`).
 - Внутренние запросы между хостами подписаны общим ключом `peerKey`, который
   передаётся при подключении. Код доступа для телефонов по умолчанию выключен.
 
@@ -163,8 +163,8 @@ git push origin v0.1.0
 **Настройки → Система → Открыть доступ в сеть** или добавьте правило вручную:
 
 ```powershell
-New-NetFirewallRule -DisplayName "Zovite Fraktalu" -Direction Inbound -Protocol TCP -LocalPort 8787 -Action Allow -Profile Private
-New-NetFirewallRule -DisplayName "Zovite Fraktalu UDP" -Direction Inbound -Protocol UDP -LocalPort 8789 -Action Allow -Profile Private
+New-NetFirewallRule -DisplayName "call_fractal" -Direction Inbound -Protocol TCP -LocalPort 8787 -Action Allow -Profile Private
+New-NetFirewallRule -DisplayName "call_fractal UDP" -Direction Inbound -Protocol UDP -LocalPort 8789 -Action Allow -Profile Private
 ```
 
 **Второй хост не находится.** Убедитесь, что оба приложения запущены, и добавьте

@@ -48,7 +48,7 @@ jobs:
       - name: Keep build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: zovite-fraktalu-windows
+          name: call_fractal-windows
           path: |
             release/*-setup.exe
             release/*-portable.exe
