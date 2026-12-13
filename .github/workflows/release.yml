@@ -43,6 +43,8 @@ jobs:
           files: |
             release/*-setup.exe
             release/*-portable.exe
+            release/latest.yml
+            release/*.blockmap
           generate_release_notes: true
 
       - name: Keep build artifacts
@@ -52,4 +54,6 @@ jobs:
           path: |
             release/*-setup.exe
             release/*-portable.exe
+            release/latest.yml
+            release/*.blockmap
           if-no-files-found: error

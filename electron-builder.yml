@@ -5,6 +5,10 @@ copyright: Copyright © 2026 call_fractal contributors
 directories:
   output: release
   buildResources: build
+publish:
+  provider: github
+  owner: natsunesh
+  repo: call_fractal
 electronDist: node_modules/electron/dist
 files:
   - package.json

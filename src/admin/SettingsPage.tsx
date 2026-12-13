@@ -10,6 +10,7 @@ import { applyTheme, plural, shortUrl, THEME_LABEL } from "../lib/format";
 import type { ToastKind } from "../components/ui";
 import { Toggle } from "../components/ui";
 import { GITHUB_URL } from "../config";
+import { UpdatePanel } from "./UpdatePanel";
 import {
   IconAlert,
   IconBell,
@@ -817,6 +818,9 @@ export function SettingsPage({ state, refresh, push }: Props) {
               </button>
             </div>
           </div>
+
+          <UpdatePanel />
+
           <div className="hint">
             Лицензия MIT. Если что-то не работает — откройте журнал выше и приложите
             его к issue. {plural(state.hosts.length, "Хост", "Хоста", "Хостов")} в

@@ -1,6 +1,6 @@
 {
   "name": "call_fractal",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Локальная сеть: отправляйте сообщения на ПК через QR-код",
   "author": "call_fractal contributors",
@@ -33,6 +33,7 @@
     "dist:dir": "npm run build && electron-builder --win --dir --publish never"
   },
   "dependencies": {
+    "electron-updater": "^6.8.11",
     "express": "^4.21.2",
     "qrcode": "^1.5.4",
     "react": "^18.3.1",

@@ -1,6 +1,27 @@
 export type Importance = "normal" | "important" | "urgent";
 export type ThemeName = "fractal" | "terminal" | "paper" | "neon";
 
+export type UpdatePhase =
+  | "unsupported"
+  | "idle"
+  | "checking"
+  | "available"
+  | "downloading"
+  | "downloaded"
+  | "current"
+  | "error";
+
+export interface UpdateStatus {
+  supported: boolean;
+  reason: "dev" | "portable" | null;
+  state: UpdatePhase;
+  current: string;
+  version: string | null;
+  percent: number;
+  error: string | null;
+  checkedAt: number | null;
+}
+
 export interface Message {
   id: string;
   text: string;

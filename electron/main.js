@@ -16,6 +16,7 @@ import {
 import { startServers } from "../server/index.js";
 import { ensureFirewallRule } from "./firewall.js";
 import { playSound } from "./sound.js";
+import { createUpdater } from "./updater.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const APP_ID = "ru.fractal.call_fractal";
@@ -55,6 +56,8 @@ let isQuitting = false;
 let stateTimer = null;
 let blockerId = null;
 let lastAutostart = null;
+let updater = null;
+let lastUpdateState = null;
 const urgentTimers = new Map();
 
 // ── единственный экземпляр ───────────────────────────────────────────────────
@@ -84,6 +87,18 @@ ipcMain.handle("fractal:open-external", async (_event, url) => {
   if (typeof url === "string" && /^https?:\/\//i.test(url)) {
     await shell.openExternal(url);
   }
+});
+
+ipcMain.handle("fractal:update-status", () => updater?.status() ?? null);
+
+ipcMain.handle("fractal:update-check", async () => {
+  if (!updater) return null;
+  return updater.check();
+});
+
+ipcMain.handle("fractal:update-install", async () => {
+  if (!updater) return false;
+  return updater.install();
 });
 
 // ── запуск ───────────────────────────────────────────────────────────────────
@@ -116,9 +131,31 @@ async function bootstrap() {
   wireServerEvents();
   createTray();
   createWindow();
+  setupUpdater();
 
   applyAutostart(runtime.settings.system.autostart);
   applyPreventSleep(runtime.settings.system.preventSleep);
+}
+
+function setupUpdater() {
+  updater = createUpdater({
+    beforeInstall: shutdown,
+    onStatus: (status) => {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send("fractal:update-status", status);
+      }
+      if (status.state === "downloaded" && lastUpdateState !== "downloaded") {
+        notify(
+          "Обновление готово",
+          `Версия ${status.version} скачана. Откройте настройки, чтобы перезапуститься.`,
+          () => navigate("/settings"),
+        );
+      }
+      lastUpdateState = status.state;
+      refreshTrayMenu();
+    },
+  });
+  updater.start();
 }
 
 function handleFatal(error) {
@@ -396,12 +433,34 @@ function refreshTrayMenu() {
   const state = runtime.getState();
   const pending = state.messages.length;
   const dnd = state.settings.notifications.dnd;
+  const update = updater?.status();
 
   tray.setToolTip(
     pending > 0
       ? `Звоните фракталу — сообщений: ${pending}`
       : "Звоните фракталу — тишина",
   );
+
+  const updateItems = [];
+  if (update?.state === "downloaded") {
+    updateItems.push(
+      { type: "separator" },
+      {
+        label: `Обновить до ${update.version}`,
+        click: () => void updater?.install(),
+      },
+    );
+  } else if (update?.state === "downloading") {
+    updateItems.push(
+      { type: "separator" },
+      { label: `Скачивается обновление… ${update.percent}%`, enabled: false },
+    );
+  } else if (update?.state === "available") {
+    updateItems.push(
+      { type: "separator" },
+      { label: `Скачивается обновление ${update.version}…`, enabled: false },
+    );
+  }
 
   tray.setContextMenu(
     Menu.buildFromTemplate([
@@ -420,6 +479,7 @@ function refreshTrayMenu() {
         checked: dnd,
         click: (item) => setDnd(Boolean(item.checked)),
       },
+      ...updateItems,
       { type: "separator" },
       { label: "Выход", click: () => quitApp() },
     ]),
@@ -482,17 +542,23 @@ function applyPreventSleep(enabled) {
 
 // ── завершение ───────────────────────────────────────────────────────────────
 
-async function quitApp() {
-  if (quitting) return;
+async function shutdown() {
   quitting = true;
   isQuitting = true;
   for (const timer of urgentTimers.values()) clearInterval(timer);
   urgentTimers.clear();
+  updater?.stop();
+  updater = null;
   try {
     await runtime?.close();
   } catch {
     /* noop */
   }
+}
+
+async function quitApp() {
+  if (quitting) return;
+  await shutdown();
   app.quit();
 }
 
