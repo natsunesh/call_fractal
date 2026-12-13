@@ -373,10 +373,18 @@ a {
 }
 
 .main {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
   min-height: 0;
+  overflow: hidden;
+}
+
+.main > .topbar,
+.main > .page {
+  position: relative;
+  z-index: 1;
 }
 
 .topbar {
@@ -1375,16 +1383,42 @@ html[data-theme="paper"] .card {
   padding: max(18px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
 }
 
-.sender-bg {
-  position: fixed;
-  right: -12vw;
-  bottom: -8vh;
-  width: 68vw;
-  max-width: 760px;
-  opacity: 0.5;
+.fractal-bg {
   pointer-events: none;
   z-index: 0;
+  height: auto;
+  user-select: none;
+}
+
+.main > .fractal-bg {
+  position: absolute;
+  right: -5%;
+  bottom: -8%;
+  width: min(54%, 660px);
+  opacity: 0.36;
+  filter: saturate(1.15);
+  mask-image: radial-gradient(circle at 52% 48%, #000 46%, transparent 82%);
+  -webkit-mask-image: radial-gradient(circle at 52% 48%, #000 46%, transparent 82%);
+}
+
+.sender > .fractal-bg {
+  position: fixed;
+  right: -14vw;
+  bottom: -6vh;
+  width: 66vw;
+  max-width: 720px;
+  opacity: 0.46;
   filter: saturate(1.2);
+  mask-image: radial-gradient(circle at 50% 50%, #000 55%, transparent 88%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 55%, transparent 88%);
+}
+
+html[data-theme="paper"] .main > .fractal-bg {
+  opacity: 0.2;
+}
+
+html[data-theme="paper"] .sender > .fractal-bg {
+  opacity: 0.26;
 }
 
 .sender-wrap {

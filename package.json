@@ -1,6 +1,6 @@
 {
   "name": "call_fractal",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Локальная сеть: отправляйте сообщения на ПК через QR-код",
   "author": "call_fractal contributors",

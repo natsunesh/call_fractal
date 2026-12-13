@@ -360,7 +360,7 @@ export function SenderPage() {
 
   return (
     <div className="sender">
-      <FractalBackground theme={config.theme} />
+      <FractalBackground theme={config.theme} name={hostName} />
       <div className="sender-wrap">
         <div className="sender-head">
           <BrandMark compact />

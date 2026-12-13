@@ -231,7 +231,7 @@ export function AdminApp() {
       </aside>
 
       <main className="main">
-        <FractalBackground theme={state.settings.theme} />
+        <FractalBackground theme={state.settings.theme} name={state.settings.name} />
         <header className="topbar">
           <span className="brand-sub" style={{ letterSpacing: "1.4px", textTransform: "uppercase" }}>
             Звоните фракталу
